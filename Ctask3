@@ -1,0 +1,53 @@
+# Cloud-Based Bus Pass System
+
+tickets = []
+
+def book_ticket():
+    name = input("Enter Passenger Name: ")
+    source = input("Enter Source: ")
+    destination = input("Enter Destination: ")
+
+    fare = 100  # Fixed fare to avoid incorrect pricing
+
+    ticket = {
+        "Name": name,
+        "Source": source,
+        "Destination": destination,
+        "Fare": fare
+    }
+
+    tickets.append(ticket)
+
+    print("\nTicket Booked Successfully!")
+    print("------ TICKET ------")
+    print("Passenger:", name)
+    print("From:", source)
+    print("To:", destination)
+    print("Fare: Rs.", fare)
+
+def view_tickets():
+    if not tickets:
+        print("No Tickets Booked")
+        return
+
+    print("\nBooked Tickets:")
+    for t in tickets:
+        print(t)
+
+while True:
+    print("\n===== BUS PASS SYSTEM =====")
+    print("1. Book Ticket")
+    print("2. View Tickets")
+    print("3. Exit")
+
+    choice = input("Enter Choice: ")
+
+    if choice == "1":
+        book_ticket()
+    elif choice == "2":
+        view_tickets()
+    elif choice == "3":
+        print("Thank You!")
+        break
+    else:
+        print("Invalid Choice")
